@@ -1,25 +1,29 @@
-def count_rolls_of_paper(input: list[list[str]]) -> list[tuple[int, int]]:
-    res: list[tuple[int, int]] = []
-    pos = [(-1,-1),(-1,0),(0,-1),(1,0),(0,1),(-1,1),(1,-1),(1,1)]
-    for i in range(len(input)):
-        for j in range(len(input[0])):
-            #check if around the forklift we can have rolls of paper
-            if input[i][j] != '@':
-                continue
-            nRolls = 0
-            # print(f"initial_pos {i,j}")
-            for x,y in pos:
-                # print(f"chechked_pos {i+x,j+y}")
-                if isContained(i,j,x,y,len(input),len(input[0])) and input[i+x][j+y] == "@":
-                    # print(f"found roll")
-                    nRolls += 1
-
-            if nRolls < 4:
-                res.append((i,j))
-    return res 
-                    
-def isContained(i: int, j: int, x: int, y: int, s_i: int, s_r: int) -> bool:
-    return 0 <= (i + x) < s_i and 0 <= (j + y) < s_r
+def count_rolls_of_paper(grid: list[list[str]]) -> list[tuple[int, int]]:
+    """Find all '@' positions with fewer than 4 adjacent '@' neighbors."""
+    if not grid or not grid[0]:
+        return []
+    
+    rows, cols = len(grid), len(grid[0])
+    directions = [(-1, -1), (-1, 0), (-1, 1),
+                  ( 0, -1),          ( 0, 1),
+                  ( 1, -1), ( 1, 0), ( 1, 1)]
+    
+    def count_neighbors(row: int, col: int) -> int:
+        """Count adjacent '@' symbols around a position."""
+        count = 0
+        for dx, dy in directions:
+            nx, ny = row + dx, col + dy
+            if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == '@':
+                count += 1
+        return count
+    
+    result = []
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == '@' and count_neighbors(i, j) < 4:
+                result.append((i, j))
+    
+    return result
     
 
 
