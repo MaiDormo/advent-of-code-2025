@@ -1,1 +1,14 @@
 *.class
+target/
+*.jar
+
+pycache/
+*.pyc
+
+.vscode/
+.idea/
+*.iml
+
+
+.DS_Store
+Thumbs.db
